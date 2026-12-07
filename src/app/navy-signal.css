@@ -82,10 +82,6 @@ textarea:focus-visible {
   letter-spacing: -0.04em;
 }
 
-.brand:hover {
-  color: #fff;
-}
-
 .brand-mark {
   position: relative;
   display: inline-block;
@@ -154,12 +150,22 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job) {
   min-height: 44px;
   align-items: center;
   padding: 10px 12px;
-  color: #b9c5d8;
   font-size: 14px;
   font-weight: 600;
 }
 
-header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
+header [aria-label="Główna nawigacja"] a:not(.ui-button) {
+  color: #b9c5d8;
+}
+
+header [aria-label="Główna nawigacja"] a:not(.ui-button):hover {
+  color: #fff;
+}
+
+.public-switch-person,
+.mobile-header .ui-button,
+.home-intro .home-secondary-action {
+  --control-hover-bg: var(--dr-navy-800);
   color: #fff;
 }
 
@@ -235,11 +241,14 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
   box-shadow: none;
 }
 
-.home-intro [data-slot="button"][class*="bg-white"],
-.home-intro a[class*="bg-white"] {
+.home-intro .home-secondary-action {
   border-color: rgba(255, 255, 255, 0.35);
   background: transparent;
   color: #fff;
+}
+
+.home-intro .home-secondary-action:hover {
+  background-color: var(--control-hover-bg);
 }
 
 /* Workspace shell */
@@ -300,11 +309,14 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
   color: #fff;
 }
 
-.nav-active,
-.nav-active:hover {
+.nav-active {
   background: var(--dr-blue-600);
   color: #fff;
   font-weight: 700;
+}
+
+.nav-active:hover {
+  background: var(--dr-blue-700);
 }
 
 .workspace {
@@ -333,10 +345,6 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
 
 .mobile-header {
   background: var(--dr-navy-950);
-  color: #fff;
-}
-
-.mobile-header [data-slot="button"] {
   color: #fff;
 }
 
@@ -569,6 +577,16 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
   color: #fff;
 }
 
+.pp-category-tab.pp-selected small,
+.pp-category-tab.pp-selected .pp-category-count {
+  color: #fff;
+  opacity: 1;
+}
+
+.pp-category-tab.pp-selected:hover {
+  background: var(--dr-blue-700);
+}
+
 .pp-category-tab:hover:not(.pp-selected) {
   background: var(--dr-navy-800);
 }
@@ -601,6 +619,11 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
   color: var(--dr-blue-600);
   font-weight: 650;
   text-decoration: none;
+}
+
+.pp-text-button:hover {
+  color: var(--dr-blue-700);
+  text-decoration: underline;
 }
 
 .pp-filter-group {
@@ -649,6 +672,10 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
 .pp-view-link[aria-current="page"] {
   background: #eaf0ff;
   color: var(--dr-blue-700);
+}
+
+.pp-view-link[aria-current="page"]:hover {
+  background: #dbe6ff;
 }
 
 .pp-job-list {
@@ -709,8 +736,7 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
 }
 
 .pp-job-title a:hover {
-  color: var(--dr-blue-600);
-  text-decoration: none;
+  color: var(--dr-blue-700);
 }
 
 .pp-job-facts {
@@ -743,7 +769,7 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
   margin: -8px;
   border: 1px solid var(--dr-line);
   border-radius: 9px;
-  color: #7b8ba4;
+  color: var(--dr-muted);
 }
 
 .pp-save-button .pp-icon {
@@ -759,6 +785,10 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
 
 .pp-save-button[aria-pressed="true"] .pp-icon {
   fill: var(--dr-yellow-500);
+}
+
+.pp-save-button[aria-pressed="true"]:hover {
+  background: #fff5d8;
 }
 
 .pp-salary-tag {
@@ -780,7 +810,6 @@ header [aria-label="Główna nawigacja"] > a:not(.public-post-job):hover {
 
 .pp-detail-button:hover {
   color: var(--dr-blue-700);
-  text-decoration: none;
 }
 
 .pp-filter-chip,

@@ -137,7 +137,7 @@ export function Shell() {
       {workspace ? (
         <div className="app-frame" data-ph-no-autocapture="">
           <div className="mobile-header">
-            <Link to="/" className="brand">
+            <Link to="/" className="brand brand-link">
               <BrandMark />
               <BrandWordmark />
             </Link>
@@ -158,7 +158,7 @@ export function Shell() {
               if (e.key === "Escape") setMenuAt(null);
             }}
           >
-            <Link className="brand" to="/">
+            <Link className="brand brand-link" to="/">
               <BrandMark />
               <BrandWordmark />
             </Link>
@@ -219,7 +219,7 @@ export function Shell() {
           <header className="bg-background/95 shadow-[var(--gui-divider-bottom-shadow)] backdrop-blur supports-[backdrop-filter]:bg-background/80">
             <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-8">
               <Link
-                className="flex items-center gap-2.5 text-base font-semibold tracking-[var(--gui-tracking-s)]"
+                className="brand-link flex items-center gap-2.5 text-base font-semibold tracking-[var(--gui-tracking-s)]"
                 to="/"
                 aria-label="DoRoboty.ai — strona główna"
               >
@@ -260,7 +260,7 @@ export function Shell() {
                     <Link
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "icon" }),
-                        "hidden md:inline-flex",
+                        "public-switch-person hidden md:inline-flex",
                       )}
                       to="/auth/sign-in"
                       aria-label="Zmień osobę"

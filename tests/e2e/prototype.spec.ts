@@ -19,6 +19,73 @@ async function application(page: Page) {
   await page.getByRole("button", { name: "Wyślij aplikację", exact: true }).click();
 }
 
+test("logo keeps its appearance on hover and still links home", async ({ page }) => {
+  await page.goto("/#/oferty");
+  const publicLogo = page.getByRole("link", { name: "DoRoboty.ai — strona główna" });
+  await expect(publicLogo).toBeVisible();
+  await publicLogo.hover();
+  await expect(publicLogo).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(publicLogo).toHaveCSS("color", "rgb(255, 255, 255)");
+  await publicLogo.click();
+  await expect(page).toHaveURL(/#\/$/);
+
+  await choose(page, "Anna Kowalska");
+  await page.goto("/#/app/profil");
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const workspaceLogo = page.getByRole("link", { name: "doroboty.ai", exact: true });
+    await workspaceLogo.hover();
+    await expect(workspaceLogo).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(workspaceLogo).toHaveCSS("color", "rgb(255, 255, 255)");
+  }
+});
+
+test("hover preserves readable text on primary actions and dark navigation", async ({ page }) => {
+  await page.goto("/#/");
+  const primary = page.getByRole("link", { name: "Zobacz oferty", exact: true }).first();
+  await primary.hover();
+  await expect(primary).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(primary).toHaveCSS("background-color", "rgb(31, 81, 208)");
+
+  const secondary = page.getByRole("link", { name: "Jak wybieramy role", exact: true });
+  await secondary.hover();
+  await expect(secondary).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(secondary).toHaveCSS("background-color", "rgb(18, 49, 94)");
+
+  await page.goto("/#/oferty");
+  const nav = page.getByRole("navigation", { name: "Główna nawigacja" });
+  const postJob = nav.getByRole("link", { name: "Dodaj ofertę" });
+  await postJob.hover();
+  await expect(postJob).toHaveCSS("background-color", "rgb(31, 81, 208)");
+  const jobs = nav.getByRole("link", { name: "Oferty pracy" });
+  await jobs.hover();
+  await expect(jobs).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(jobs).toHaveCSS("text-decoration-line", "underline");
+
+  const category = page.getByRole("button", { name: /Build/ });
+  await category.hover();
+  await expect(category).toHaveCSS("color", "rgb(213, 223, 237)");
+  await expect(category).toHaveCSS("background-color", "rgb(18, 49, 94)");
+  await category.click();
+  await expect(category).toHaveAttribute("aria-pressed", "true");
+  await expect(category.getByText("Twórz AI")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(category).toHaveCSS("background-color", "rgb(31, 81, 208)");
+
+  await choose(page, "Anna Kowalska");
+  await page.goto("/#/oferty");
+  const switchPerson = nav.getByRole("link", { name: "Zmień osobę" });
+  await switchPerson.hover();
+  await expect(switchPerson).toHaveCSS("background-color", "rgb(18, 49, 94)");
+  await expect(switchPerson).toHaveCSS("color", "rgb(255, 255, 255)");
+
+  await page.goto("/#/app/profil");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menu = page.getByRole("button", { name: "Otwórz menu" });
+  await menu.hover();
+  await expect(menu).toHaveCSS("background-color", "rgb(18, 49, 94)");
+  await expect(menu).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
 test("autocapture excludes private routes and keeps public listings eligible", async ({ page }) => {
   await page.goto("/#/oferty");
   await expect(page.locator("main#main")).not.toHaveAttribute("data-ph-no-autocapture", "");

@@ -49,7 +49,10 @@ export default function HomePage() {
               </Link>
               <Link
                 to="/metodologia"
-                className={cn(buttonVariants({ size: "lg", variant: "outline" }))}
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "home-secondary-action",
+                )}
               >
                 Jak wybieramy role
               </Link>
