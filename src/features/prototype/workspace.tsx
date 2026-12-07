@@ -29,9 +29,11 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 export function PersonPicker() {
   const { state, run } = usePrototype();
   const navigate = useNavigate();
+  const { mode } = useParams();
   const [params] = useSearchParams();
   const next = params.get("next");
   const audience = params.get("audience");
+  const isCandidateRegistration = mode === "sign-up" && audience === "candidate";
   const people =
     audience === "candidate" || audience === "employer"
       ? state.people.filter((person) => person.role === audience)
@@ -39,9 +41,19 @@ export function PersonPicker() {
   const safeNext = next && /^\/(?!\/)/.test(next) && !next.startsWith("/auth") ? next : null;
   return (
     <section className="prototype-section max-w-4xl">
-      <h1>Wybierz osobę</h1>
+      <h1>
+        {isCandidateRegistration
+          ? "Zarejestruj się jako kandydat"
+          : audience === "candidate"
+            ? "Wybierz profil kandydata"
+            : audience === "employer"
+              ? "Wybierz profil rekrutera"
+              : "Wybierz osobę"}
+      </h1>
       <p className="mt-4 mb-8 text-muted-foreground">
-        Wybierz profil, z którego chcesz korzystać w prototypie. Hasło nie jest potrzebne.
+        {isCandidateRegistration
+          ? "Rejestracja jest symulowana. Wybierz profil testowy, aby przejść do panelu kandydata."
+          : "Wybierz profil, z którego chcesz korzystać w prototypie. Hasło nie jest potrzebne."}
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
         {people.map((person) => (

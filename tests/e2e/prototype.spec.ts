@@ -54,9 +54,9 @@ test("hover preserves readable text on primary actions and dark navigation", asy
 
   await page.goto("/#/oferty");
   const nav = page.getByRole("navigation", { name: "Główna nawigacja" });
-  const postJob = nav.getByRole("link", { name: "Dodaj ofertę" });
-  await postJob.hover();
-  await expect(postJob).toHaveCSS("background-color", "rgb(31, 81, 208)");
+  const account = nav.getByRole("button", { name: "Moje konto" });
+  await account.hover();
+  await expect(account).toHaveCSS("background-color", "rgb(31, 81, 208)");
   const jobs = nav.getByRole("link", { name: "Oferty pracy" });
   await jobs.hover();
   await expect(jobs).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -72,18 +72,42 @@ test("hover preserves readable text on primary actions and dark navigation", asy
   await expect(category).toHaveCSS("background-color", "rgb(31, 81, 208)");
 
   await choose(page, "Anna Kowalska");
-  await page.goto("/#/oferty");
-  const switchPerson = nav.getByRole("link", { name: "Zmień osobę" });
-  await switchPerson.hover();
-  await expect(switchPerson).toHaveCSS("background-color", "rgb(18, 49, 94)");
-  await expect(switchPerson).toHaveCSS("color", "rgb(255, 255, 255)");
-
   await page.goto("/#/app/profil");
   await page.setViewportSize({ width: 390, height: 844 });
   const menu = page.getByRole("button", { name: "Otwórz menu" });
   await menu.hover();
   await expect(menu).toHaveCSS("background-color", "rgb(18, 49, 94)");
   await expect(menu).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
+test("public navigation separates candidate account actions and recruiter profiles", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.goto("/#/oferty");
+  const nav = page.getByRole("navigation", { name: "Główna nawigacja" });
+  await expect(nav.getByRole("link", { name: "Oferty pracy" })).toBeVisible();
+  const account = nav.getByRole("button", { name: "Moje konto" });
+  await expect(account).toHaveAttribute("aria-haspopup", "menu");
+  await account.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Zaloguj", exact: true })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(account).toBeFocused();
+  await account.click();
+  await page.getByRole("menuitem", { name: "Zaloguj", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Wybierz profil kandydata" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Wejdź jako Anna Kowalska" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Wejdź jako Karolina Wiśniewska" })).toHaveCount(0);
+
+  await account.click();
+  await page.getByRole("menuitem", { name: "Zarejestruj", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Zarejestruj się jako kandydat" })).toBeVisible();
+
+  await nav.getByRole("link", { name: "Dla firm", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Wybierz profil rekrutera" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Wejdź jako Anna Kowalska" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Wejdź jako Karolina Wiśniewska" }).click();
+  await expect(page).toHaveURL(/#\/app\/oferty$/);
 });
 
 test("autocapture excludes private routes and keeps public listings eligible", async ({ page }) => {
@@ -864,8 +888,17 @@ test("Navy Signal offer keeps desktop conditions/actions and places them before 
   expect(applyBox!.x).toBeGreaterThan(descriptionBox!.x + descriptionBox!.width);
   await page.screenshot({ path: "artifacts/original-job-layout-desktop.png", fullPage: true });
   const nav = page.getByRole("navigation", { name: "Główna nawigacja" });
-  await expect(nav.getByRole("link", { name: "Aplikacje", exact: true })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Profil", exact: true })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Aplikacje", exact: true })).toHaveCount(0);
+  await expect(nav.getByRole("link", { name: "Profil", exact: true })).toHaveCount(0);
+  await nav.getByRole("link", { name: "Moje konto", exact: true }).click();
+  await expect(page).toHaveURL(/#\/app$/);
+  const workspaceNav = page.getByRole("navigation", { name: "Panel użytkownika" });
+  await expect(
+    workspaceNav.getByRole("link", { name: "Moje aplikacje", exact: true }),
+  ).toBeVisible();
+  await expect(workspaceNav.getByRole("link", { name: "Profil", exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(article).toBeVisible();
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await facts.boundingBox())!.y).toBeLessThan((await description.boundingBox())!.y);

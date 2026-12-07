@@ -1,9 +1,9 @@
-import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import {
   Menu,
   ArrowUpRight,
-  LogOut,
+  ChevronDown,
   X,
   BriefcaseBusiness,
   UserRound,
@@ -18,13 +18,9 @@ import { BrandMark, BrandWordmark } from "@/features/public/brand-mark";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { currentPerson } from "./model";
 import { usePrototype } from "./store";
-import { cn } from "@/lib/utils";
 import { captureAnalytics, isPrivateAutocaptureRoute, routeGroup } from "@/lib/analytics";
-const navigation = [
-  { to: "/oferty", label: "Oferty pracy" },
-  { to: "/auth/sign-in?audience=candidate", label: "Dla kandydatów" },
-  { to: "/auth/sign-in?audience=employer&next=/app/oferty", label: "Dla firm" },
-];
+
+const CandidateAccountMenu = lazy(() => import("./candidate-account-menu"));
 
 export function Notice({ children }: { children: ReactNode }) {
   return (
@@ -226,61 +222,28 @@ export function Shell() {
                 <BrandMark />
                 <BrandWordmark />
               </Link>
-              <nav aria-label="Główna nawigacja" className="flex items-center gap-2 sm:gap-5">
-                {navigation.map((item) => (
+              <nav aria-label="Główna nawigacja" className="public-navigation">
+                <NavLink to="/oferty">Oferty pracy</NavLink>
+                {person?.role === "candidate" ? (
                   <Link
-                    key={item.to}
-                    className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline"
-                    to={item.to}
+                    to="/app"
+                    className={buttonVariants({ size: "sm", className: "public-account" })}
                   >
-                    {item.label}
+                    Moje konto
                   </Link>
-                ))}
-                {person ? (
-                  <div className="flex items-center gap-[var(--gui-space-xs)] sm:gap-[var(--gui-space-m)]">
-                    {person.role === "candidate" && (
-                      <>
-                        <Link
-                          className="hidden text-sm font-medium text-muted-foreground md:inline"
-                          to="/app/aplikacje"
-                        >
-                          Aplikacje
-                        </Link>
-                        <Link
-                          className="hidden text-sm font-medium text-muted-foreground md:inline"
-                          to="/app/profil"
-                        >
-                          Profil
-                        </Link>
-                      </>
-                    )}
-                    <Link className="public-account-link" to="/app">
-                      Moje konto
-                    </Link>
-                    <Link
-                      className={cn(
-                        buttonVariants({ variant: "ghost", size: "icon" }),
-                        "public-switch-person hidden md:inline-flex",
-                      )}
-                      to="/auth/sign-in"
-                      aria-label="Zmień osobę"
-                      title="Zmień osobę"
-                    >
-                      <LogOut aria-hidden="true" />
-                    </Link>
-                  </div>
                 ) : (
-                  <>
-                    <Link className="public-account-link" to="/auth/sign-in?audience=candidate">
-                      Zaloguj się
-                    </Link>
-                  </>
+                  <Suspense
+                    fallback={
+                      <Button disabled size="sm" className="public-account">
+                        Moje konto <ChevronDown aria-hidden="true" />
+                      </Button>
+                    }
+                  >
+                    <CandidateAccountMenu />
+                  </Suspense>
                 )}
-                <Link
-                  className={cn(buttonVariants({ size: "lg" }), "public-post-job")}
-                  to="/auth/sign-in?audience=employer&next=/app/oferty/nowa"
-                >
-                  Dodaj ofertę
+                <Link className="public-employer-switch" to="/auth/sign-in?audience=employer">
+                  Dla firm
                 </Link>
               </nav>
             </div>
