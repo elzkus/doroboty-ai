@@ -529,23 +529,26 @@ function StepFields({
           label="Jak najlepiej opiszesz swoją rolę lub obszar pracy?"
           error={hasError("roleArea")}
         >
-          <select
-            id="experience-roleArea"
-            className="native-select"
-            value={draft.roleArea}
-            aria-invalid={hasError("roleArea") || undefined}
-            onChange={(event) => update("roleArea", event.target.value)}
-          >
-            <option value="">Wybierz obszar</option>
-            <option>Product management</option>
-            <option>Design</option>
-            <option>Engineering</option>
-            <option>Data i analityka</option>
-            <option>Marketing i sprzedaż</option>
-            <option>Operacje</option>
-            <option>Przywództwo</option>
-            <option>Inny obszar</option>
-          </select>
+          <div className="experience-select">
+            <select
+              id="experience-roleArea"
+              className="native-select"
+              value={draft.roleArea}
+              aria-invalid={hasError("roleArea") || undefined}
+              onChange={(event) => update("roleArea", event.target.value)}
+            >
+              <option value="">Wybierz obszar</option>
+              <option>Product management</option>
+              <option>Design</option>
+              <option>Engineering</option>
+              <option>Data i analityka</option>
+              <option>Marketing i sprzedaż</option>
+              <option>Operacje</option>
+              <option>Przywództwo</option>
+              <option>Inny obszar</option>
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </div>
         </QuestionField>
         {area(
           "example",

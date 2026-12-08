@@ -451,6 +451,22 @@ progress::-moz-progress-bar {
 .experience-field textarea {
   min-height: 104px;
 }
+.experience-select {
+  position: relative;
+}
+.experience-select select {
+  appearance: none;
+}
+.experience-select svg {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--dr-control-padding-x);
+  width: var(--dr-icon-size);
+  height: var(--dr-icon-size);
+  margin-block: auto;
+  color: var(--dr-muted);
+  pointer-events: none;
+}
 .experience-field-error {
   margin-top: 7px;
   color: var(--gui-error);
